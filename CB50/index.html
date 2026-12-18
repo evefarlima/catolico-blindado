@@ -1975,7 +1975,7 @@ var CHECKOUT_VOLTA = "https://pay.hotmart.com/Q108174080W?off=0gbu7o5c";
 var PAGAMENTOS = ["MB WAY", "Multibanco", "Visa", "Mastercard", "PayPal", "Apple Pay", "Google Pay"];
 
 // Pixel da Meta e Microsoft Clarity (opcional — deixe "" para não usar)
-var META_PIXEL_ID = "";
+var META_PIXEL_ID = "1460514236038411";
 var CLARITY_ID = "";
 
 /* =====================================================
@@ -2123,6 +2123,7 @@ function initTracking() {
 
 
 document.addEventListener('DOMContentLoaded', function () {
+  initTracking();
   renderPayments();
   var cta = document.getElementById('volta-cta');
   prepCheckout(cta, CHECKOUT_VOLTA);
@@ -2131,7 +2132,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   var q = window.location.search;
   if (q) document.getElementById('volta-no').href = '../catolicoblindado/' + q;
-  var go = function () { initParticles(); initTracking(); };
+  var go = function () { initParticles(); };
   if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 200);
 });
   

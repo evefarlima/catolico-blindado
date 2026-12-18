@@ -2394,7 +2394,7 @@ var NOTIFICACOES = false;
 var PAGAMENTOS = ["MB WAY", "Multibanco", "Visa", "Mastercard", "PayPal", "Apple Pay", "Google Pay"];
 
 // Pixel da Meta e Microsoft Clarity (opcional — deixe "" para não usar)
-var META_PIXEL_ID = "";
+var META_PIXEL_ID = "1460514236038411";
 var CLARITY_ID = "";
 
 /* =====================================================
@@ -2586,6 +2586,7 @@ prepCheckout(document.getElementById('upsell-yes'), CHECKOUT_PREMIUM_DESCONTO);
 prepCheckout(document.getElementById('upsell-no'), CHECKOUT_BASICO);
 
 document.addEventListener('DOMContentLoaded', function () {
+  initTracking();
   renderTestimonials();
   renderPayments();
   initCounterText();
@@ -2601,7 +2602,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var deferInit = function () {
     initParticles();
     initTiltEffect();
-    initTracking();
   };
   if ('requestIdleCallback' in window) requestIdleCallback(deferInit, { timeout: 2000 });
   else setTimeout(deferInit, 200);
