@@ -1983,8 +1983,25 @@ function showToast(msg) {
   showToast._t = setTimeout(function () { t.hidden = true; }, 3500);
 }
 
+/* Guarda as UTMs e o fbclid do anúncio por 7 dias, para não se perderem se a pessoa sair e voltar */
+function paramsAnuncio() {
+  var q = new URLSearchParams(window.location.search), tem = false;
+  q.forEach(function (v, k) { if (v && /^(utm_|fbclid$|sck$|src$|xcod$)/.test(k)) tem = true; });
+  try {
+    if (tem) {
+      localStorage.setItem('cb_ads', JSON.stringify({ t: Date.now(), q: q.toString() }));
+    } else {
+      var s = JSON.parse(localStorage.getItem('cb_ads') || 'null');
+      if (s && Date.now() - s.t < 7 * 864e5) {
+        new URLSearchParams(s.q).forEach(function (v, k) { if (!q.has(k)) q.set(k, v); });
+      }
+    }
+  } catch (e) {}
+  return q;
+}
+
 function utmParams() {
-  var params = new URLSearchParams(window.location.search);
+  var params = paramsAnuncio();
   var out = new URLSearchParams();
   params.forEach(function (v, k) { out.append(k, v); });
   function getCookie(name) {
@@ -2013,7 +2030,7 @@ function prepCheckout(el, url) {
   if (!el || !linkOk(url)) return;
   try {
     var u = new URL(url, location.href);
-    new URLSearchParams(location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+    paramsAnuncio().forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
     el.setAttribute('href', u.toString());
   } catch (e) { el.setAttribute('href', url); }
 }
